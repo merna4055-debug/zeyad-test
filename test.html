@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thermal Change Quiz</title> 
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background-color: #f0f8ff; }
+  h1 { color: #004080; }
+  .question { margin-bottom: 20px; }
+  label { display: block; margin: 5px 0; }
+  button { padding: 10px 20px; background-color: #004080; color: white; border: none; cursor: pointer; }
+  button:hover { background-color: #0066cc; }
+  #results { margin-top: 20px; font-weight: bold; } 
+</style>
+</head>
+<body>
+
+<h1>Thermal Change (Physical)  – Quiz ; by zeyad ahmed </h1>
+
+<form id="quizForm">
+
+<div class="question">
+<p>Q1: What is a physical thermal change?</p>
+<label><input type="radio" name="q1" value="A"> A) A change that creates a new substance</label>
+<label><input type="radio" name="q1" value="B"> B) A change in state or shape without changing the chemical composition</label>
+<label><input type="radio" name="q1" value="C"> C) Burning a substance</label>
+</div>
+
+<div class="question">
+<p>Q2: Which process is solid → liquid?</p>
+<label><input type="radio" name="q2" value="A"> A) Freezing</label>
+<label><input type="radio" name="q2" value="B"> B) Melting</label>
+<label><input type="radio" name="q2" value="C"> C) Evaporation</label>
+</div>
+
+<div class="question">
+<p>Q3: What happens during condensation in a fridge?</p>
+<label><input type="radio" name="q3" value="A"> A) Heat is absorbed by the substance</label>
+<label><input type="radio" name="q3" value="B"> B) Heat is released to the surroundings</label>
+<label><input type="radio" name="q3" value="C"> C) Heat disappears</label>
+</div>
+
+<div class="question">
+<p>Q4: Which is an example of sublimation?</p>
+<label><input type="radio" name="q4" value="A"> A) Ice → Water</label>
+<label><input type="radio" name="q4" value="B"> B) Dry ice → CO₂ gas</label>
+<label><input type="radio" name="q4" value="C"> C) Water → Water vapor</label>
+</div>
+
+<div class="question">
+<p>Q5: What is a exothermic ?</p>
+<label><input type="radio" name="q5" value="A"> A) Something that absorbs heat</label>
+<label><input type="radio" name="q5" value="B"> B) Something that provides heat</label>
+<label><input type="radio" name="q5" value="C"> C) A type of gas</label>
+</div>
+
+<div class="question">
+<p>Q6: What is a endothermic ?</p>
+<label><input type="radio" name="q6" value="A"> A) Something that absorbs heat</label>
+<label><input type="radio" name="q6" value="B"> B) Something that provides heat</label>
+<label><input type="radio" name="q6" value="C"> C) A chemical reaction</label>
+</div>
+
+<div class="question">
+<p>Q7: Physical changes change the chemical composition of a substance.</p>
+<label><input type="radio" name="q7" value="True"> True</label>
+<label><input type="radio" name="q7" value="False"> False</label>
+</div>
+
+<div class="question">
+<p>Q8: Boiling is a physical thermal change.</p>
+<label><input type="radio" name="q8" value="True"> True</label>
+<label><input type="radio" name="q8" value="False"> False</label>
+</div>
+
+<div class="question">
+<p>Q9: During melting, the heat is absorbed by the substance.</p>
+<label><input type="radio" name="q9" value="True"> True</label>
+<label><input type="radio" name="q9" value="False"> False</label>
+</div>
+
+<div class="question">
+<p>Q10: Heat always flows from a heat sink to a heat source.</p>
+<label><input type="radio" name="q10" value="True"> True</label>
+<label><input type="radio" name="q10" value="False"> False</label>
+</div>
+
+<div class="question">
+<p>Q11: Cooling in a fridge (refrigeration) is an example of heat being absorbed from the stored items.</p>
+<label><input type="radio" name="q11" value="True"> True</label>
+<label><input type="radio" name="q11" value="False"> False</label>
+</div>
+
+<button type="button" onclick="checkAnswers()">Submit</button>
+</form>
+
+<div id="results"></div>
+
+<script>
+function checkAnswers() {
+  const answers = {
+    q1: 'B',
+    q2: 'B',
+    q3: 'A',
+    q4: 'B',
+    q5: 'B',
+    q6: 'A',
+    q7: 'False',
+    q8: 'True',
+    q9: 'True',
+    q10: 'False',
+    q11: 'True'
+  };
+  
+  let score = 0;
+  for (let q in answers) {
+    const userAnswer = document.querySelector('input[name="' + q + '"]:checked');
+    if (userAnswer && userAnswer.value === answers[q]) {
+      score++;
+    }
+  }
+  document.getElementById('results').innerHTML = "Your score: " + score + " / 11";
+}
+</script>
+
+</body>
+</html>
